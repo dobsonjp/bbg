@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    command: php -S 0.0.0.0:8000 -t public
+    ports:
+      - "8100:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - provider-a
+      - provider-b
+
+  provider-a:
+    build: .
+    command: php -S 0.0.0.0:8080 mock-providers/provider-a.php
+    env_file: .env
+    environment:
+      PHP_CLI_SERVER_WORKERS: 4
+    ports:
+      - "8101:8080"
+    volumes:
+      - .:/app
+
+  provider-b:
+    build: .
+    command: php -S 0.0.0.0:8080 mock-providers/provider-b.php
+    env_file: .env
+    environment:
+      PHP_CLI_SERVER_WORKERS: 4
+    ports:
+      - "8102:8080"
+    volumes:
+      - .:/app
